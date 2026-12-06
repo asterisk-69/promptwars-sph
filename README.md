@@ -92,8 +92,15 @@ Gemini explains scams; a **small fine-tuned model** gives a fast, independent se
 | Training data | 6,735 rows (augmented by Adaption) |
 | Win rate (Adaption eval) | **Base 49 → Adapted 51** |
 
-![Adaption evaluation: base vs adapted](docs/adaption-eval.png)
-![Training metrics: loss, learning rate, gradient norm](docs/adaption-training-metrics.png)
+<p align="center">
+  <img src="docs/adaptation-eval.png" alt="Adaption evaluation: base model 49 vs adapted model 51 win rate" width="520"><br>
+  <em>Adaption evaluation: base vs fine-tuned (win rate)</em>
+</p>
+
+<p align="center">
+  <img src="docs/adaptation-training-metrics.png" alt="Training metrics: loss, learning rate and gradient norm over 22 steps" width="100%"><br>
+  <em>Training metrics: loss, learning rate (cosine schedule) and gradient norm</em>
+</p>
 
 **Honest read:** the fine-tuned model gives a **small gain** over the base model on Adaption's evaluation, and the loss rises at the final step, so the last checkpoint may not be the best one. That's why the custom model contributes only **20%** of the final score, with Gemini reasoning and the deterministic rule engine carrying most of the decision. Next steps: train for more epochs, add more real Telugu/Hindi scam messages, and retrain using in-app feedback.
 
