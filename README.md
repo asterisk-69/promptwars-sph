@@ -79,9 +79,23 @@ flowchart TD
 Gemini explains scams; a **small fine-tuned model** gives a fast, independent second opinion.
 
 1. **Dataset**: 4,000 balanced Indian-context messages (50% scam / 50% legitimate) from public Hugging Face datasets: [`Shade63/scam-classification-multiclass`](https://huggingface.co/datasets/Shade63/scam-classification-multiclass) (Indian banks, UPI, Aadhaar and government impersonation) and an Indian spam SMS dataset. Cleaned, de-duplicated and balanced (`text, label, language, scam_type`).
-2. **Adaptive Data**: Adaption **translated part of the dataset into Telugu and Hindi**, growing it to about 6,000 rows, so the model covers regional-language scams.
+2. **Adaptive Data**: Adaption processed the dataset (de-duplication, reasoning traces, translation/expansion recipes) into an augmented set of **6,735 rows**.
 3. **AutoScientist**: LoRA fine-tuning of **Qwen3.5-4B** (instruction SFT, `scam` / `not_scam` output), with automatic hyperparameter search. The small model keeps inference fast and cheap.
 4. **Feedback loop**: 👍/👎 votes in the app are saved to `data/feedback.jsonl`; `scripts/export_dataset.py` merges them into a new training CSV, so the model can be **retrained as new scam types appear**.
+
+### Training results
+
+| | Value |
+|---|---|
+| Model | `adaption_qwen3_5_4b_indian_sms_scam_classifi_48e66839` |
+| Base model | Qwen3.5-4B, LoRA (r=16, alpha=32), 1 epoch, cosine LR schedule |
+| Training data | 6,735 rows (augmented by Adaption) |
+| Win rate (Adaption eval) | **Base 49 → Adapted 51** |
+
+![Adaption evaluation: base vs adapted](docs/adaption-eval.png)
+![Training metrics: loss, learning rate, gradient norm](docs/adaption-training-metrics.png)
+
+**Honest read:** the fine-tuned model gives a **small gain** over the base model on Adaption's evaluation, and the loss rises at the final step, so the last checkpoint may not be the best one. That's why the custom model contributes only **20%** of the final score, with Gemini reasoning and the deterministic rule engine carrying most of the decision. Next steps: train for more epochs, add more real Telugu/Hindi scam messages, and retrain using in-app feedback.
 
 > The model plugs in through `ADAPTION_MODEL_ENDPOINT` / `ADAPTION_API_KEY`. Without it, the pipeline marks that step "skipped" and reweights the score.
 
