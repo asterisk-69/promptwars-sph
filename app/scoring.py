@@ -27,6 +27,7 @@ def fuse_scores(
 
     Base weights: 0.5 * gemini + 0.3 * rule + 0.2 * model.
     Weights are renormalized over whichever scorers are available.
+    A Gemini score of 85+ guarantees at least 70 (SCAM band).
     """
     weighted_terms: list[tuple[float, int]] = []
     if gemini_score is not None:
@@ -44,6 +45,10 @@ def fuse_scores(
     # Hard safety overrides
     if safe_browsing_hit or has_otp_pin_and_link:
         score = max(score, 80)
+    # A highly confident Gemini SCAM call should not be diluted below the SCAM band
+    # just because the rule engine found few keyword matches.
+    if gemini_score is not None and gemini_score >= 85:
+        score = max(score, 70)
 
     final_score = max(0, min(100, score))
     return final_score, score_to_verdict(final_score)

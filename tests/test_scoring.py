@@ -49,3 +49,14 @@ def test_injection_boost_adds_20_and_caps_at_100():
     capped, verdict = fuse_scores(gemini_score=95, rule_score=95, injection_boost=20)
     assert capped == 100
     assert verdict == "SCAM"
+
+
+def test_confident_gemini_scam_not_diluted_by_low_rule_score():
+    score, verdict = fuse_scores(gemini_score=90, rule_score=25, model_score=None)
+    assert score >= 70
+    assert verdict == "SCAM"
+
+
+def test_moderate_gemini_score_has_no_floor():
+    score, verdict = fuse_scores(gemini_score=60, rule_score=20, model_score=None)
+    assert score < 70

@@ -107,3 +107,10 @@ def test_levenshtein_distance_accuracy():
     assert levenshtein_distance("paytm", "paytm") == 0
     assert levenshtein_distance("paytmm", "paytm") == 1
     assert levenshtein_distance("amaz0n", "amazon") == 1
+
+
+def test_bare_domain_with_trailing_slash_is_extracted():
+    text = "Verify your identity immediately or your card will be blocked: sbi-kycupdate.login/"
+    result = evaluate_rules(text, "")
+    assert result.has_link
+    assert result.rule_score > 25
