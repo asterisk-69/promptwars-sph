@@ -38,7 +38,7 @@ export default function App() {
   const [isInvestigating, setIsInvestigating] = useState<boolean>(false);
   const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [result, setResult] = useState<InvestigationResult | null>(DEFAULT_SCAM_RESULT);
+  const [result, setResult] = useState<InvestigationResult | null>(null);
   const [warnModalOpen, setWarnModalOpen] = useState<boolean>(false);
 
   useEffect(() => {
@@ -109,13 +109,8 @@ export default function App() {
     setLinkText(preset.link);
     setErrorMessage(null);
 
-    if (preset.id === 'kyc' && language === 'en') {
-      setResult(DEFAULT_SCAM_RESULT);
-    } else if (preset.isSafeSample && language === 'en') {
-      setResult(SAFE_DEMO_RESULT);
-    } else {
-      void runInvestigation(preset.message, preset.link, language);
-    }
+    // Always run the real investigation so every result comes from the live backend.
+    void runInvestigation(preset.message, preset.link, language);
   };
 
   const handleSelectLiveCheck = (item: LiveCheckItem) => {

@@ -89,11 +89,11 @@ export function HeroSection({
               <div className="flex items-center gap-2.5">
                 <h2 className="font-title text-title-lg text-light-on-surface">Live checks</h2>
                 <span className="px-2.5 py-0.5 rounded-full bg-safe-tint text-on-safe-tint font-label text-label-sm">
-                  Recent activity
+                  Example checks
                 </span>
               </div>
               <div className="px-3.5 py-1.5 rounded-full bg-warning-tint border border-peacock-teal/20 text-on-warning-tint font-label text-label-sm tabular-nums whitespace-nowrap">
-                ₹2,45,000 protected today
+                Sample feed
               </div>
             </header>
 

@@ -107,12 +107,12 @@ export function HowItWorksSection() {
                     7-step AI Investigator
                   </h3>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Every check runs safely in an isolated sandbox
+                    Runs on our server, nothing to install on your phone
                   </p>
                 </div>
               </div>
               <span className="px-3 py-1 rounded-full bg-safe-tint text-on-safe-tint font-label text-label-sm whitespace-nowrap shrink-0">
-                Zero device risk
+                No app install
               </span>
             </div>
 
@@ -152,10 +152,10 @@ export function HowItWorksSection() {
                 </span>
                 <div>
                   <p className="font-label text-label-lg text-light-on-surface">
-                    RBI &amp; TRAI pattern rules
+                    Indian scam pattern rules
                   </p>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    Verifies official sender headers and UPI handles.
+                    Catches KYC, UPI, OTP, courier and digital-arrest patterns.
                   </p>
                 </div>
               </div>

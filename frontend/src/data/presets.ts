@@ -308,14 +308,14 @@ export const DEFAULT_SCAM_RESULT: InvestigationResult = {
     {
       stepNumber: 4,
       name: 'Link intelligence',
-      detail: 'Domain 3 days old · Flagged by Safe Browsing',
+      detail: 'Lookalike domain sbi-kyc-update.xyz',
       statusLabel: '✕ Malicious',
       statusType: 'scam',
     },
     {
       stepNumber: 5,
       name: 'Custom scam model',
-      detail: '94% match with Indian bank KYC phishing',
+      detail: 'Skipped (optional)',
       statusLabel: '✕ Scam',
       statusType: 'scam',
     },
